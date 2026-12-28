@@ -1,0 +1,104 @@
+<div class="login-container">
+
+  <div class="login-card">
+
+    <div class="login-header">
+      <div class="login-icon">
+        <i class="bi bi-gear-wide-connected"></i>
+      </div>
+
+      <h1>MaintenanceSystem</h1>
+      <p>Sistema de gestión de mantenimiento</p>
+    </div>
+
+    <div class="login-body">
+
+      <h2>Iniciar sesión</h2>
+      <p class="login-description">
+        Ingresa tus credenciales para continuar.
+      </p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="iniciarSesion()">
+
+        <div class="mb-3">
+          <label for="nombreUsuario" class="form-label">
+            Nombre de usuario
+          </label>
+
+          <div class="input-group">
+            <span class="input-group-text">
+              <i class="bi bi-person"></i>
+            </span>
+
+            <input
+              type="text"
+              id="nombreUsuario"
+              formControlName="nombreUsuario"
+              class="form-control"
+              placeholder="Ingresa tu usuario"
+              autocomplete="username"
+            >
+          </div>
+
+          @if (loginForm.controls.nombreUsuario.touched &&
+               loginForm.controls.nombreUsuario.invalid) {
+            <small class="text-danger">
+              El nombre de usuario es obligatorio.
+            </small>
+          }
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label">
+            Contraseña
+          </label>
+
+          <div class="input-group">
+            <span class="input-group-text">
+              <i class="bi bi-lock"></i>
+            </span>
+
+            <input
+              type="password"
+              id="password"
+              formControlName="password"
+              class="form-control"
+              placeholder="Ingresa tu contraseña"
+              autocomplete="current-password"
+            >
+          </div>
+
+          @if (loginForm.controls.password.touched &&
+               loginForm.controls.password.invalid) {
+            <small class="text-danger">
+              La contraseña es obligatoria.
+            </small>
+          }
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary w-100"
+          [disabled]="cargando()">
+
+          @if (cargando()) {
+            <span class="spinner-border spinner-border-sm me-2"></span>
+            Iniciando sesión...
+          } @else {
+            Iniciar sesión
+            <i class="bi bi-box-arrow-in-right ms-2"></i>
+          }
+
+        </button>
+
+      </form>
+
+    </div>
+
+    <div class="login-footer">
+      <span>MaintenanceSystem © 2026</span>
+    </div>
+
+  </div>
+
+</div>

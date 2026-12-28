@@ -1,0 +1,190 @@
+
+:host {
+  display: block;
+}
+
+.maquinas-container {
+  width: 100%;
+}
+
+/* Encabezado */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.page-header h2 {
+  color: #17365d;
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.page-header p {
+  color: #7b8794;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Tarjetas de resumen */
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #e9edf2;
+}
+
+.summary-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 22px;
+}
+
+.icon-blue {
+  background: #e8f1fc;
+  color: #2874c8;
+}
+
+.icon-green {
+  background: #e6f5ed;
+  color: #198754;
+}
+
+.icon-red {
+  background: #fce9e9;
+  color: #dc3545;
+}
+
+.summary-card span {
+  display: block;
+  color: #7b8794;
+  font-size: 12px;
+}
+
+.summary-card h3 {
+  margin: 4px 0 0;
+  color: #17365d;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+/* Contenedor de la tabla */
+.maquinas-card {
+  background: #ffffff;
+  border: 1px solid #e9edf2;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Encabezado de la tabla */
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border-bottom: 1px solid #e9edf2;
+}
+
+.table-header h5 {
+  color: #17365d;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.table-header p {
+  color: #7b8794;
+  font-size: 12px;
+  margin: 0;
+}
+
+.table-header button {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Tabla */
+.table thead th {
+  background: #f7f9fc;
+  color: #526477;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 15px 18px;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  color: #526477;
+  font-size: 13px;
+  padding: 15px 18px;
+}
+
+.table tbody tr:hover {
+  background: #f9fbfd;
+}
+
+/* Estados */
+.status-badge {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-active {
+  background: #e6f5ed;
+  color: #198754;
+}
+
+.status-inactive {
+  background: #fce9e9;
+  color: #dc3545;
+}
+
+/* Sin registros */
+.empty-state {
+  padding: 55px 20px;
+  text-align: center;
+  color: #7b8794;
+}
+
+.empty-state i {
+  display: block;
+  font-size: 38px;
+  color: #aab6c4;
+  margin-bottom: 12px;
+}
+
+.empty-state h6 {
+  color: #17365d;
+  font-weight: 700;
+}
+
+.empty-state p {
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .table-header {
+    align-items: center;
+  }
+}

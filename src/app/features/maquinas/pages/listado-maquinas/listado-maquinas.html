@@ -1,0 +1,186 @@
+
+<div class="maquinas-container">
+
+ <div class="page-header">
+  <div>
+    <h2>Máquinas</h2>
+    <p>Administra las máquinas registradas en cada planta.</p>
+  </div>
+
+  <button
+    type="button"
+    class="btn btn-primary"
+    (click)="crearMaquina()">
+    <i class="bi bi-plus-lg me-2"></i>
+    Nueva máquina
+  </button>
+</div>
+
+  <!-- Resumen -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-12 col-md-4">
+      <div class="summary-card">
+        <div class="summary-icon icon-blue">
+          <i class="bi bi-gear"></i>
+        </div>
+        <div>
+          <span>Total de máquinas</span>
+          <h3>{{ maquinas.length }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="summary-card">
+        <div class="summary-icon icon-green">
+          <i class="bi bi-check-circle"></i>
+        </div>
+        <div>
+          <span>Máquinas activas</span>
+          <h3>{{ maquinas.filter(m => m.activa).length }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="summary-card">
+        <div class="summary-icon icon-red">
+          <i class="bi bi-x-circle"></i>
+        </div>
+        <div>
+          <span>Máquinas inactivas</span>
+          <h3>{{ maquinas.filter(m => !m.activa).length }}</h3>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tabla de máquinas -->
+  <div class="maquinas-card">
+
+    <div class="table-header">
+      <div>
+        <h5>Listado de máquinas</h5>
+        <p>Consulta las máquinas y sus respectivas plantas.</p>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-outline-secondary btn-sm"
+        (click)="cargarDatos()"
+        [disabled]="cargando">
+
+        <i class="bi bi-arrow-clockwise me-1"></i>
+        Actualizar
+      </button>
+    </div>
+
+    @if (cargando) {
+
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="mt-2 mb-0">Cargando máquinas...</p>
+      </div>
+
+    } @else if (mensajeError) {
+
+      <div class="alert alert-danger m-3">
+        {{ mensajeError }}
+      </div>
+
+    } @else if (maquinas.length === 0) {
+
+      <div class="empty-state">
+        <i class="bi bi-gear"></i>
+        <h6>No hay máquinas registradas</h6>
+        <p>Cuando registres una máquina, aparecerá en este listado.</p>
+      </div>
+
+    } @else {
+
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Nombre</th>
+              <th>Planta</th>
+              <th>Descripción</th>
+              <th>Estado</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (maquina of maquinas; track maquina.idMaquina) {
+
+              <tr>
+
+                <td>
+                  <strong>{{ maquina.codigo }}</strong>
+                </td>
+
+                <td>{{ maquina.nombre }}</td>
+
+                <td>
+                  {{ obtenerNombrePlanta(maquina.idPlanta) }}
+                </td>
+
+                <td>
+                  {{ maquina.descripcion || 'Sin descripción' }}
+                </td>
+
+                <td>
+                  @if (maquina.activa) {
+                    <span class="status-badge status-active">
+                      Activa
+                    </span>
+                  } @else {
+                    <span class="status-badge status-inactive">
+                      Inactiva
+                    </span>
+                  }
+                </td>
+
+                <td class="text-center">
+
+                  <button
+                   type="button"
+                   class="btn btn-sm btn-outline-primary me-2"
+                  title="Editar máquina"
+                  (click)="editarMaquina(maquina)">
+                  <i class="bi bi-pencil"></i>
+                  </button>
+
+               <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                title="Desactivar máquina"
+                (click)="desactivarMaquina(maquina)"
+                [disabled]="!maquina.activa">
+                <i class="bi bi-x-circle"></i>
+                </button>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+      </div>
+
+    }
+
+  </div>
+
+</div>
+

@@ -1,0 +1,166 @@
+<div class="tecnicos-container">
+
+  <!-- Encabezado -->
+  <div class="page-header">
+    <div>
+      <h2>Técnicos</h2>
+      <p>Administra los técnicos responsables de las actividades de mantenimiento.</p>
+    </div>
+
+    <button class="btn btn-primary" (click)="crearTecnico()">
+      <i class="bi bi-plus-lg"></i>
+      Nuevo técnico
+    </button>
+  </div>
+
+  <!-- Tarjetas de resumen -->
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <div class="summary-icon icon-blue">
+        <i class="bi bi-people"></i>
+      </div>
+      <div>
+        <span>Total técnicos</span>
+        <h3>{{ tecnicos.length }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon icon-green">
+        <i class="bi bi-person-check"></i>
+      </div>
+      <div>
+        <span>Técnicos activos</span>
+        <h3>{{ tecnicos.filter(t => t.activo).length }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon icon-red">
+        <i class="bi bi-person-x"></i>
+      </div>
+      <div>
+        <span>Técnicos inactivos</span>
+        <h3>{{ tecnicos.filter(t => !t.activo).length }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tabla de técnicos -->
+  <div class="tecnicos-card">
+
+    <div class="table-header">
+      <div>
+        <h5>Listado de técnicos</h5>
+        <p>Consulta y administra los técnicos registrados.</p>
+      </div>
+
+      <button
+        class="btn btn-outline-secondary btn-sm"
+        (click)="cargarDatos()"
+        [disabled]="cargando">
+        <i class="bi bi-arrow-clockwise"></i>
+        Actualizar
+      </button>
+    </div>
+
+    <!-- Cargando -->
+    @if (cargando) {
+      <div class="loading-state">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p>Cargando técnicos...</p>
+      </div>
+    }
+
+    <!-- Error -->
+    @else if (mensajeError) {
+      <div class="alert alert-danger m-3">
+        {{ mensajeError }}
+      </div>
+    }
+
+    <!-- Sin registros -->
+    @else if (tecnicos.length === 0) {
+      <div class="empty-state">
+        <i class="bi bi-people"></i>
+        <h5>No hay técnicos registrados</h5>
+        <p>Registra el primer técnico para comenzar.</p>
+      </div>
+    }
+
+    <!-- Tabla -->
+    @else {
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Especialidad</th>
+              <th>Teléfono</th>
+              <th>Estado</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (tecnico of tecnicos; track tecnico.idTecnico) {
+              <tr>
+                <td>#{{ tecnico.idTecnico }}</td>
+
+                <td>
+                  <strong>{{ tecnico.nombre }}</strong>
+                </td>
+
+                <td>
+                  {{ obtenerNombreEspecialidad(tecnico.idEspecialidad) }}
+                </td>
+
+                <td>
+                  {{ tecnico.telefono || 'No registrado' }}
+                </td>
+
+                <td>
+                  @if (tecnico.activo) {
+                    <span class="status-badge status-active">
+                      Activo
+                    </span>
+                  } @else {
+                    <span class="status-badge status-inactive">
+                      Inactivo
+                    </span>
+                  }
+                </td>
+
+                <td class="text-center">
+                  <div class="action-buttons">
+
+                    <button
+                      class="btn btn-sm btn-outline-primary"
+                      title="Editar técnico"
+                      (click)="editarTecnico(tecnico)">
+                      <i class="bi bi-pencil-square"></i>
+                    </button>
+
+                    <button
+                      class="btn btn-sm btn-outline-danger"
+                      title="Desactivar técnico"
+                      (click)="desactivarTecnico(tecnico)"
+                      [disabled]="!tecnico.activo">
+                      <i class="bi bi-person-x"></i>
+                    </button>
+
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+  </div>
+
+</div>

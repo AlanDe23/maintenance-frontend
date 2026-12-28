@@ -1,0 +1,174 @@
+
+<div class="plantas-container">
+
+  <!-- Encabezado -->
+  <div class="page-header">
+    <div>
+      <h2>Plantas</h2>
+      <p>Administra las plantas registradas en el sistema.</p>
+    </div>
+
+    <button
+  type="button"
+  class="btn btn-primary"
+  (click)="crearPlanta()">
+  <i class="bi bi-plus-lg me-2"></i>
+  Nueva planta
+</button>
+  </div>
+
+  <!-- Resumen -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-12 col-md-4">
+      <div class="summary-card">
+        <div class="summary-icon icon-blue">
+          <i class="bi bi-buildings"></i>
+        </div>
+        <div>
+          <span>Total de plantas</span>
+          <h3>{{ plantas.length }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="summary-card">
+        <div class="summary-icon icon-green">
+          <i class="bi bi-check-circle"></i>
+        </div>
+        <div>
+          <span>Plantas activas</span>
+          <h3>{{ plantas.filter(p => p.activa).length }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="summary-card">
+        <div class="summary-icon icon-red">
+          <i class="bi bi-x-circle"></i>
+        </div>
+        <div>
+          <span>Plantas inactivas</span>
+          <h3>{{ plantas.filter(p => !p.activa).length }}</h3>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tabla de plantas -->
+  <div class="plantas-card">
+
+    <div class="table-header">
+      <div>
+        <h5>Listado de plantas</h5>
+        <p>Consulta y administra las plantas registradas.</p>
+      </div>
+
+      <button
+        class="btn btn-outline-secondary btn-sm"
+        (click)="cargarPlantas()"
+        [disabled]="cargando">
+
+        <i class="bi bi-arrow-clockwise me-1"></i>
+        Actualizar
+      </button>
+    </div>
+
+    @if (cargando) {
+
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="mt-2 mb-0">Cargando plantas...</p>
+      </div>
+
+    } @else if (mensajeError) {
+
+      <div class="alert alert-danger m-3">
+        {{ mensajeError }}
+      </div>
+
+    } @else if (plantas.length === 0) {
+
+      <div class="empty-state">
+        <i class="bi bi-buildings"></i>
+        <h6>No hay plantas registradas</h6>
+        <p>Cuando registres una planta, aparecerá en este listado.</p>
+      </div>
+
+    } @else {
+
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Estado</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (planta of plantas; track planta.idPlanta) {
+              <tr>
+
+                <td>
+                  <strong>{{ planta.codigo }}</strong>
+                </td>
+
+                <td>{{ planta.nombre }}</td>
+
+                <td>
+                  {{ planta.descripcion || 'Sin descripción' }}
+                </td>
+
+                <td>
+                  @if (planta.activa) {
+                    <span class="status-badge status-active">
+                      Activa
+                    </span>
+                  } @else {
+                    <span class="status-badge status-inactive">
+                      Inactiva
+                    </span>
+                  }
+                </td>
+
+                <td class="text-center">
+                <button
+                 type="button"
+                  class="btn btn-sm btn-outline-primary me-2"
+                  title="Editar planta"
+                 (click)="editarPlanta(planta)">
+                 <i class="bi bi-pencil"></i>
+                  </button>
+
+                 <button
+                 type="button"
+                  class="btn btn-sm btn-outline-danger"
+                   title="Desactivar planta"
+                  [disabled]="!planta.activa"
+                  (click)="desactivarPlanta(planta)">
+                  <i class="bi bi-x-circle"></i>
+                 </button>
+                </td>
+
+              </tr>
+            }
+          </tbody>
+
+        </table>
+      </div>
+
+    }
+
+  </div>
+
+</div>

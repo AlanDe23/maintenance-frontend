@@ -1,0 +1,38 @@
+<header class="navbar-container">
+
+  <!-- Información de la sección -->
+  <div class="navbar-title">
+    <h5>Panel de administración</h5>
+    <span>Gestión de mantenimiento industrial</span>
+  </div>
+
+  <!-- Acciones del usuario -->
+  <div class="navbar-actions">
+
+    <div class="user-info">
+      <div class="user-icon">
+        <i class="bi bi-person-fill"></i>
+      </div>
+
+      <div class="user-details">
+        <span class="user-name">Sesión activa</span>
+        <small>Usuario del sistema</small>
+      </div>
+    </div>
+
+    <div class="navbar-divider"></div>
+
+    <button
+      type="button"
+      class="btn-logout"
+      (click)="cerrarSesion()"
+      title="Cerrar sesión">
+
+      <i class="bi bi-box-arrow-right"></i>
+      <span>Cerrar sesión</span>
+
+    </button>
+
+  </div>
+
+</header>

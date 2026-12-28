@@ -1,0 +1,284 @@
+
+<div class="dashboard-container">
+
+  <!-- Encabezado -->
+  <div class="dashboard-header">
+    <div>
+      <h2>Dashboard</h2>
+      <p>Resumen general del mantenimiento industrial.</p>
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="dashboard-card mb-4">
+    <h5>Filtros del Dashboard</h5>
+    <p>Selecciona la planta y el período que deseas consultar.</p>
+
+    @if (cargandoFiltros) {
+      <div class="text-center py-3">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="mt-2 mb-0">Cargando filtros...</p>
+      </div>
+    } @else {
+      <div class="row g-3">
+
+        <!-- Selección de planta -->
+        <div class="col-12 col-md-6">
+          <label for="planta" class="form-label">Planta</label>
+
+          <select
+            id="planta"
+            class="form-select"
+            [(ngModel)]="idPlantaSeleccionada"
+            (ngModelChange)="consultarDashboard()">
+
+            <option [ngValue]="null">Seleccionar planta</option>
+
+            @for (planta of plantas; track planta.idPlanta) {
+              <option [ngValue]="planta.idPlanta">
+                {{ planta.codigo }} - {{ planta.nombre }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <!-- Selección de período -->
+        <div class="col-12 col-md-6">
+          <label for="periodo" class="form-label">Período semanal</label>
+
+          <select
+            id="periodo"
+            class="form-select"
+            [(ngModel)]="idPeriodoSeleccionado"
+            (ngModelChange)="consultarDashboard()">
+
+            <option [ngValue]="null">Seleccionar período</option>
+
+            @for (periodo of periodos; track periodo.idPeriodo) {
+              <option [ngValue]="periodo.idPeriodo">
+                {{ periodo.fechaInicio }} al {{ periodo.fechaFin }}
+              </option>
+            }
+          </select>
+        </div>
+      </div>
+
+      @if (mensajeError) {
+        <div class="alert alert-danger mt-3 mb-0">
+          {{ mensajeError }}
+        </div>
+      }
+    }
+  </div>
+
+  <!-- Cargando indicadores -->
+  @if (cargandoDashboard) {
+    <div class="text-center py-4">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <p class="mt-2">Consultando indicadores...</p>
+    </div>
+  }
+
+  <!-- Error de consulta -->
+  @if (mensajeError && !cargandoFiltros) {
+    <div class="alert alert-danger">
+      {{ mensajeError }}
+    </div>
+  }
+
+  <!-- Indicadores principales -->
+  <div class="row g-3 mb-4">
+
+    <!-- Total de plantas -->
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="stat-card">
+        <div class="stat-icon icon-blue">
+          <i class="bi bi-buildings"></i>
+        </div>
+        <div>
+          <span>Total de plantas</span>
+          <h3>{{ dashboard ? 1 : '--' }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total de máquinas -->
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="stat-card">
+        <div class="stat-icon icon-purple">
+          <i class="bi bi-gear"></i>
+        </div>
+        <div>
+          <span>Total de máquinas</span>
+          <h3>{{ dashboard?.totalMaquinas ?? '--' }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Disponibilidad -->
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="stat-card">
+
+        <div
+          class="stat-icon"
+          [class.icon-red]="dashboard?.disponibilidadPorcentaje != null && dashboard.disponibilidadPorcentaje < 85"
+          [class.icon-green]="dashboard?.disponibilidadPorcentaje != null && dashboard.disponibilidadPorcentaje >= 85"
+          [class.icon-purple]="dashboard?.disponibilidadPorcentaje == null">
+
+          @if (dashboard?.disponibilidadPorcentaje == null) {
+            <i class="bi bi-question-circle"></i>
+          } @else if (dashboard.disponibilidadPorcentaje < 85) {
+            <i class="bi bi-exclamation-triangle"></i>
+          } @else {
+            <i class="bi bi-check-circle"></i>
+          }
+
+        </div>
+
+        <div>
+          <span>Disponibilidad</span>
+
+          <h3
+            [class.text-danger]="dashboard?.disponibilidadPorcentaje != null && dashboard.disponibilidadPorcentaje < 85"
+            [class.text-success]="dashboard?.disponibilidadPorcentaje != null && dashboard.disponibilidadPorcentaje >= 85">
+
+            @if (dashboard?.disponibilidadPorcentaje != null) {
+              {{ dashboard.disponibilidadPorcentaje }} %
+            } @else {
+              --
+            }
+
+          </h3>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Actividades registradas -->
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="stat-card">
+        <div class="stat-icon icon-green">
+          <i class="bi bi-clipboard-check"></i>
+        </div>
+        <div>
+          <span>Actividades registradas</span>
+          <h3>{{ dashboard?.totalActividades ?? '--' }}</h3>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Resumen de disponibilidad -->
+  <div class="row g-3">
+
+    <div class="col-12 col-xl-7">
+      <div class="dashboard-card">
+        <h5>Resumen de disponibilidad</h5>
+        <p>Indicadores generales de disponibilidad de la planta seleccionada.</p>
+
+        @if (dashboard) {
+
+          <div class="mb-3">
+            <strong>{{ dashboard.nombrePlanta }}</strong>
+            <p class="mb-2">
+              Período: {{ dashboard.fechaInicio }} al {{ dashboard.fechaFin }}
+            </p>
+          </div>
+
+          <div class="row g-3">
+
+            <div class="col-6">
+              <div class="p-3 bg-light rounded">
+                <span class="text-muted">Horas programadas</span>
+                <h4>{{ dashboard.totalHorasProgramadas }} h</h4>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="p-3 bg-light rounded">
+                <span class="text-muted">Horas de parada</span>
+                <h4>{{ dashboard.totalTiempoParadaHoras }} h</h4>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="p-3 bg-light rounded">
+                <span class="text-muted">Horas de reparación</span>
+                <h4>{{ dashboard.totalTiempoReparacionHoras }} h</h4>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="p-3 bg-light rounded">
+                <span class="text-muted">Disponibilidad</span>
+
+                <h4
+                  [class.text-danger]="dashboard.disponibilidadPorcentaje !== null && dashboard.disponibilidadPorcentaje < 85"
+                  [class.text-success]="dashboard.disponibilidadPorcentaje !== null && dashboard.disponibilidadPorcentaje >= 85">
+
+                  {{ dashboard.disponibilidadPorcentaje !== null
+                    ? dashboard.disponibilidadPorcentaje + ' %'
+                    : 'N/D' }}
+
+                </h4>
+              </div>
+            </div>
+
+          </div>
+
+        } @else {
+          <div class="empty-state">
+            <i class="bi bi-bar-chart-line"></i>
+            <span>Selecciona una planta y un período para consultar los indicadores.</span>
+          </div>
+        }
+
+      </div>
+    </div>
+
+    <!-- Estado de las actividades -->
+    <div class="col-12 col-xl-5">
+      <div class="dashboard-card">
+        <h5>Resumen de actividades</h5>
+        <p>Estado de los mantenimientos registrados.</p>
+
+        @if (dashboard) {
+
+          <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+            <span><i class="bi bi-clock text-warning me-2"></i>Pendientes</span>
+            <strong>{{ dashboard.actividadesPendientes }}</strong>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+            <span><i class="bi bi-arrow-repeat text-primary me-2"></i>En proceso</span>
+            <strong>{{ dashboard.actividadesEnProceso }}</strong>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+            <span><i class="bi bi-check-circle text-success me-2"></i>Completadas</span>
+            <strong>{{ dashboard.actividadesCompletadas }}</strong>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center py-3">
+            <span><i class="bi bi-x-circle text-danger me-2"></i>Canceladas</span>
+            <strong>{{ dashboard.actividadesCanceladas }}</strong>
+          </div>
+
+        } @else {
+          <div class="empty-state">
+            <i class="bi bi-clipboard-data"></i>
+            <span>Las actividades aparecerán aquí cuando consultes el Dashboard.</span>
+          </div>
+        }
+
+      </div>
+    </div>
+
+  </div>
+
+</div>

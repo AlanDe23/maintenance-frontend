@@ -1,0 +1,112 @@
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #17365d;
+  color: #ffffff;
+  height: 100%;
+}
+
+/* Encabezado */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 25px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.logo-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+}
+
+.logo-icon i {
+  font-size: 24px;
+}
+
+.logo-text h5 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.logo-text span {
+  font-size: 10px;
+  color: #bdcde0;
+}
+
+/* Menú */
+.sidebar-menu {
+  flex: 1;
+  padding: 20px 12px;
+}
+
+.menu-title {
+  display: block;
+  margin: 20px 10px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #9eb3cc;
+}
+
+.sidebar-menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 5px;
+  border-radius: 7px;
+  color: #dce6f2;
+  text-decoration: none;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.sidebar-menu a i {
+  font-size: 17px;
+  width: 20px;
+  text-align: center;
+}
+
+.sidebar-menu a:hover {
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+}
+
+.sidebar-menu a.active {
+  background-color: #ffffff;
+  color: #17365d;
+  font-weight: 700;
+}
+
+/* Pie */
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 11px;
+  color: #bdcde0; 
+  margin-top: auto;
+}
+
+/* Adaptación móvil */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 220px;
+  }
+}
