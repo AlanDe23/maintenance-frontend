@@ -1,0 +1,188 @@
+
+<div class="especialidades-container">
+
+  <!-- Encabezado -->
+  <div class="page-header">
+    <div>
+      <h2>Especialidades</h2>
+      <p>Administra las especialidades de los técnicos.</p>
+    </div>
+
+    <button
+      class="btn btn-primary"
+      type="button"
+      (click)="crearEspecialidad()">
+      <i class="bi bi-plus-lg me-2"></i>
+      Nueva especialidad
+    </button>
+  </div>
+
+  <!-- Resumen -->
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <div class="summary-icon icon-blue">
+        <i class="bi bi-tools"></i>
+      </div>
+
+      <div>
+        <span>Total de especialidades</span>
+        <h3>{{ especialidades.length }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon icon-green">
+        <i class="bi bi-check-circle"></i>
+      </div>
+
+      <div>
+        <span>Activas</span>
+        <h3>
+          {{ especialidades.filter(e => e.activa).length }}
+        </h3>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon icon-red">
+        <i class="bi bi-x-circle"></i>
+      </div>
+
+      <div>
+        <span>Inactivas</span>
+        <h3>
+          {{ especialidades.filter(e => !e.activa).length }}
+        </h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tabla -->
+  <div class="especialidades-card">
+
+    <div class="table-header">
+      <div>
+        <h5>Listado de especialidades</h5>
+        <p>Consulta y administra las especialidades registradas.</p>
+      </div>
+
+      <button
+        class="btn btn-outline-secondary btn-sm"
+        type="button"
+        (click)="cargarEspecialidades()">
+        <i class="bi bi-arrow-clockwise me-1"></i>
+        Actualizar
+      </button>
+    </div>
+
+    <!-- Cargando -->
+    @if (cargando) {
+      <div class="loading-state">
+        <div class="spinner-border text-primary"></div>
+        <p>Cargando especialidades...</p>
+      </div>
+    }
+
+    <!-- Error -->
+    @else if (mensajeError) {
+      <div class="alert alert-danger m-3">
+        {{ mensajeError }}
+      </div>
+    }
+
+    <!-- Sin registros -->
+    @else if (especialidades.length === 0) {
+      <div class="empty-state">
+        <i class="bi bi-tools"></i>
+        <h5>No hay especialidades registradas</h5>
+        <p>Registra una nueva especialidad para comenzar.</p>
+
+        <button
+          class="btn btn-primary"
+          type="button"
+          (click)="crearEspecialidad()">
+          Nueva especialidad
+        </button>
+      </div>
+    }
+
+    <!-- Registros -->
+    @else {
+      <div class="table-responsive">
+
+        <table class="table align-middle">
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Estado</th>
+              <th class="text-end">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (especialidad of especialidades; track especialidad.idEspecialidad) {
+              <tr>
+
+                <td>
+                  <span class="id-badge">
+                    #{{ especialidad.idEspecialidad }}
+                  </span>
+                </td>
+
+                <td>
+                  <strong>{{ especialidad.nombre }}</strong>
+                </td>
+
+                <td>
+                  @if (especialidad.activa) {
+                    <span class="status-badge status-active">
+                      Activa
+                    </span>
+                  } @else {
+                    <span class="status-badge status-inactive">
+                      Inactiva
+                    </span>
+                  }
+                </td>
+
+                <td class="text-end">
+                  <div class="action-buttons">
+
+                    <button
+                      class="btn btn-sm btn-outline-primary"
+                      type="button"
+                      title="Editar"
+                      [disabled]="!especialidad.activa"
+                      (click)="editarEspecialidad(especialidad)">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+
+                    <button
+                      class="btn btn-sm btn-outline-danger"
+                      type="button"
+                      title="Desactivar"
+                      [disabled]="!especialidad.activa"
+                      (click)="desactivarEspecialidad(especialidad)">
+                      <i class="bi bi-x-circle"></i>
+                    </button>
+
+                  </div>
+                </td>
+
+              </tr>
+            }
+          </tbody>
+
+        </table>
+
+      </div>
+    }
+
+  </div>
+
+</div>
+

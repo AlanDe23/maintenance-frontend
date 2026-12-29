@@ -1,0 +1,218 @@
+<div class="container-fluid">
+
+  <!-- Encabezado -->
+  <div class="page-header">
+    <div>
+      <h2>Producciones semanales</h2>
+      <p>Administra las horas programadas de las máquinas por período semanal.</p>
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="content-card mb-4">
+
+    <div class="content-card-header">
+      <div>
+        <h5>Filtros de consulta</h5>
+        <p>Selecciona la planta y el período que deseas consultar.</p>
+      </div>
+    </div>
+
+    <div class="row g-3">
+
+      <div class="col-md-5">
+        <label class="form-label">Planta</label>
+
+        <select
+          class="form-select"
+          [(ngModel)]="plantaSeleccionada"
+          (ngModelChange)="cambiarFiltros()"
+          [disabled]="cargandoDatos">
+
+          <option [ngValue]="null">Selecciona una planta</option>
+
+          <option *ngFor="let planta of plantas"
+                  [ngValue]="planta.idPlanta">
+            {{ planta.codigo }} - {{ planta.nombre }}
+          </option>
+
+        </select>
+      </div>
+
+      <div class="col-md-5">
+        <label class="form-label">Período semanal</label>
+
+        <select
+          class="form-select"
+          [(ngModel)]="periodoSeleccionado"
+          (ngModelChange)="cambiarFiltros()"
+          [disabled]="cargandoDatos">
+
+          <option [ngValue]="null">Selecciona un período</option>
+
+          <option *ngFor="let periodo of periodos"
+                  [ngValue]="periodo.idPeriodo">
+            {{ periodo.fechaInicio }} - {{ periodo.fechaFin }}
+          </option>
+
+        </select>
+      </div>
+
+      <div class="col-md-2 d-flex align-items-end">
+        <button
+          class="btn btn-success w-100"
+          (click)="generarProducciones()"
+          [disabled]="!plantaSeleccionada || !periodoSeleccionado || generando || cargandoDatos">
+
+          <span *ngIf="generando"
+                class="spinner-border spinner-border-sm me-2"></span>
+
+          <i *ngIf="!generando" class="bi bi-plus-circle me-2"></i>
+
+          Generar
+        </button>
+      </div>
+
+    </div>
+
+    <div *ngIf="cargandoDatos" class="text-center mt-3">
+      <div class="spinner-border text-success" role="status"></div>
+      <p class="text-muted mt-2 mb-0">Cargando filtros...</p>
+    </div>
+
+    <div *ngIf="!cargandoDatos && periodos.length === 0"
+         class="alert alert-warning mt-3 mb-0">
+      No hay períodos abiertos disponibles. Debes crear o abrir un período para continuar.
+    </div>
+
+  </div>
+
+  <!-- Resumen -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-6">
+      <div class="summary-card">
+        <div class="summary-icon machines">
+          <i class="bi bi-gear-wide-connected"></i>
+        </div>
+
+        <div>
+          <span>Máquinas registradas</span>
+          <h3>{{ totalMaquinas }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="summary-card">
+        <div class="summary-icon hours">
+          <i class="bi bi-clock-history"></i>
+        </div>
+
+        <div>
+          <span>Total de horas programadas</span>
+          <h3>{{ totalHorasProgramadas | number:'1.0-2' }} h</h3>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tabla -->
+  <div class="content-card">
+
+    <div class="content-card-header">
+      <div>
+        <h5>Detalle de producciones</h5>
+        <p>Horas programadas por máquina.</p>
+      </div>
+
+      <button
+        class="btn btn-outline-secondary btn-sm"
+        (click)="cargarProducciones()"
+        [disabled]="!plantaSeleccionada || !periodoSeleccionado || cargandoProducciones">
+
+        <i class="bi bi-arrow-clockwise me-1"></i>
+        Actualizar
+      </button>
+    </div>
+
+    <div class="table-responsive">
+
+      <table class="table align-middle">
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Código máquina</th>
+            <th>Nombre máquina</th>
+            <th>Horas programadas</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngIf="cargandoProducciones">
+            <td colspan="5" class="text-center py-4">
+              <div class="spinner-border text-success" role="status"></div>
+              <p class="mt-2 mb-0">Cargando producciones...</p>
+            </td>
+          </tr>
+
+          <tr *ngIf="!cargandoProducciones &&
+                     (!plantaSeleccionada || !periodoSeleccionado)">
+            <td colspan="5" class="text-center py-4 text-muted">
+              Selecciona una planta y un período para consultar las producciones.
+            </td>
+          </tr>
+
+          <tr *ngIf="!cargandoProducciones &&
+                     plantaSeleccionada &&
+                     periodoSeleccionado &&
+                     producciones.length === 0">
+            <td colspan="5" class="text-center py-4 text-muted">
+              No hay producciones registradas para esta selección.
+              Utiliza el botón Generar para crear los registros.
+            </td>
+          </tr>
+
+          <tr *ngFor="let produccion of producciones">
+
+            <td>{{ produccion.idProduccion }}</td>
+
+            <td class="fw-semibold">
+              {{ produccion.codigoMaquina }}
+            </td>
+
+            <td>
+              {{ produccion.nombreMaquina }}
+            </td>
+
+            <td>
+              <span class="hours-badge">
+                {{ produccion.horasProgramadas | number:'1.0-2' }} h
+              </span>
+            </td>
+
+            <td class="text-center">
+              <button
+                class="btn btn-sm btn-outline-primary"
+                title="Editar horas programadas"
+                (click)="editarHorasProgramadas(produccion)">
+
+                <i class="bi bi-pencil-square"></i>
+              </button>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

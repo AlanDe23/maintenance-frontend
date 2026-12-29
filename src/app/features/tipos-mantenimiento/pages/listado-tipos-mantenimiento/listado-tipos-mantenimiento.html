@@ -1,0 +1,149 @@
+<div class="container-fluid">
+
+  <!-- Encabezado -->
+  <div class="page-header">
+    <div>
+      <h2>Tipos de mantenimiento</h2>
+      <p>Administra los tipos de mantenimiento registrados en el sistema.</p>
+    </div>
+
+    <button class="btn btn-success" (click)="crearTipoMantenimiento()">
+      <i class="bi bi-plus-circle me-2"></i>
+      Nuevo tipo
+    </button>
+  </div>
+
+  <!-- Resumen -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+      <div class="summary-card">
+        <div class="summary-icon total">
+          <i class="bi bi-wrench-adjustable"></i>
+        </div>
+        <div>
+          <span>Total de tipos</span>
+          <h3>{{ totalTipos }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="summary-card">
+        <div class="summary-icon active">
+          <i class="bi bi-check-circle"></i>
+        </div>
+        <div>
+          <span>Activos</span>
+          <h3>{{ tiposActivos }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="summary-card">
+        <div class="summary-icon inactive">
+          <i class="bi bi-x-circle"></i>
+        </div>
+        <div>
+          <span>Inactivos</span>
+          <h3>{{ tiposInactivos }}</h3>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tabla -->
+  <div class="content-card">
+
+    <div class="content-card-header">
+      <div>
+        <h5>Listado de tipos de mantenimiento</h5>
+        <p>Consulta y administra los registros.</p>
+      </div>
+
+      <button class="btn btn-outline-secondary btn-sm"
+              (click)="cargarTiposMantenimiento()">
+        <i class="bi bi-arrow-clockwise me-1"></i>
+        Actualizar
+      </button>
+    </div>
+
+    <div class="table-responsive">
+
+      <table class="table align-middle">
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Estado</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngIf="cargando">
+            <td colspan="5" class="text-center py-4">
+              <div class="spinner-border text-success" role="status"></div>
+              <p class="mt-2 mb-0">Cargando tipos de mantenimiento...</p>
+            </td>
+          </tr>
+
+          <tr *ngIf="!cargando && tiposMantenimiento.length === 0">
+            <td colspan="5" class="text-center py-4 text-muted">
+              No hay tipos de mantenimiento registrados.
+            </td>
+          </tr>
+
+          <tr *ngFor="let tipo of tiposMantenimiento">
+
+            <td>{{ tipo.idTipoMantenimiento }}</td>
+
+            <td class="fw-semibold">
+              {{ tipo.nombre }}
+            </td>
+
+            <td>
+              {{ tipo.descripcion || 'Sin descripción' }}
+            </td>
+
+            <td>
+              <span class="status-badge"
+                    [ngClass]="tipo.activo ? 'status-active' : 'status-inactive'">
+                {{ tipo.activo ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+
+            <td class="text-center">
+
+              <button class="btn btn-sm btn-outline-primary me-2"
+                      title="Editar"
+                      [disabled]="!tipo.activo"
+                      (click)="editarTipoMantenimiento(tipo)">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+
+              <button class="btn btn-sm btn-outline-danger"
+                      title="Desactivar"
+                      [disabled]="!tipo.activo"
+                      (click)="desactivarTipoMantenimiento(tipo)">
+                <i class="bi bi-person-x"></i>
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

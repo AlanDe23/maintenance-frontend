@@ -1,0 +1,162 @@
+
+<div class="periodos-container">
+
+  <!-- Encabezado -->
+  <div class="page-header">
+    <div>
+      <h2>Períodos semanales</h2>
+      <p>Administra los períodos de trabajo y mantenimiento de las plantas.</p>
+    </div>
+
+    <button class="btn btn-primary" (click)="crearPeriodo()">
+      <i class="bi bi-plus-lg"></i>
+      Nuevo período
+    </button>
+  </div>
+
+  <!-- Tarjetas de resumen -->
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <div class="summary-icon icon-blue">
+        <i class="bi bi-calendar-week"></i>
+      </div>
+      <div>
+        <span>Total períodos</span>
+        <h3>{{ periodos.length }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon icon-green">
+        <i class="bi bi-unlock"></i>
+      </div>
+      <div>
+        <span>Períodos abiertos</span>
+        <h3>{{ obtenerCantidadAbiertos() }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon icon-red">
+        <i class="bi bi-lock"></i>
+      </div>
+      <div>
+        <span>Períodos cerrados</span>
+        <h3>{{ obtenerCantidadCerrados() }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tabla -->
+  <div class="periodos-card">
+
+    <div class="table-header">
+      <div>
+        <h5>Listado de períodos</h5>
+        <p>Consulta y administra los períodos semanales registrados.</p>
+      </div>
+
+      <button
+        class="btn btn-outline-secondary btn-sm"
+        (click)="cargarPeriodos()"
+        [disabled]="cargando">
+        <i class="bi bi-arrow-clockwise"></i>
+        Actualizar
+      </button>
+    </div>
+
+    <!-- Cargando -->
+    @if (cargando) {
+      <div class="loading-state">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p>Cargando períodos...</p>
+      </div>
+    }
+
+    <!-- Error -->
+    @else if (mensajeError) {
+      <div class="alert alert-danger m-3">
+        {{ mensajeError }}
+      </div>
+    }
+
+    <!-- Sin registros -->
+    @else if (periodos.length === 0) {
+      <div class="empty-state">
+        <i class="bi bi-calendar-x"></i>
+        <h5>No hay períodos registrados</h5>
+        <p>Registra el primer período semanal para comenzar.</p>
+      </div>
+    }
+
+    <!-- Tabla de períodos -->
+    @else {
+      <div class="table-responsive">
+        <table class="table align-middle">
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Fecha de inicio</th>
+              <th>Fecha de finalización</th>
+              <th>Estado</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (periodo of periodos; track periodo.idPeriodo) {
+              <tr>
+
+                <td>#{{ periodo.idPeriodo }}</td>
+
+                <td>
+                  <strong>{{ formatearFecha(periodo.fechaInicio) }}</strong>
+                </td>
+
+                <td>
+                  {{ formatearFecha(periodo.fechaFin) }}
+                </td>
+
+                <td>
+                  @if (periodo.estado === 1) {
+                    <span class="status-badge status-open">
+                      <i class="bi bi-unlock"></i>
+                      Abierto
+                    </span>
+                  } @else {
+                    <span class="status-badge status-closed">
+                      <i class="bi bi-lock"></i>
+                      Cerrado
+                    </span>
+                  }
+                </td>
+
+                <td class="text-center">
+                  @if (periodo.estado === 1) {
+                    <button
+                      class="btn btn-sm btn-outline-danger"
+                      title="Cerrar período"
+                      (click)="cerrarPeriodo(periodo)">
+                      <i class="bi bi-lock"></i>
+                      Cerrar
+                    </button>
+                  } @else {
+                    <span class="text-muted">Sin acciones</span>
+                  }
+                </td>
+
+              </tr>
+            }
+          </tbody>
+
+        </table>
+      </div>
+    }
+
+  </div>
+
+</div>
+
