@@ -1,14 +1,18 @@
-import { Injectable } from '@angular/core';
+import { Injectable ,inject  } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ReporteSemanalPlanta } from '../models/reporte.model';
+import { ApiConfigService } from '../../../core/services/api-config.service'
 
 @Injectable({
   providedIn: 'root'
 })
 export class ReporteService {
 
-  private readonly apiUrl = 'https://localhost:7275/api/Reportes';
+
+    private readonly apiConfig = inject(ApiConfigService);
+
+    private readonly apiUrl = `${this.apiConfig.apiUrl}/Reportes`;  
 
   constructor(private http: HttpClient) {}
 

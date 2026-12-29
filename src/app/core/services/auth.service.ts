@@ -2,6 +2,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, finalize, tap } from 'rxjs';
+import { ApiConfigService } from '../../../../src/app/core/services/api-config.service';
 
 import {
   LoginRequest,
@@ -15,9 +16,11 @@ import {
 })
 export class AuthService {
 
-  private readonly http = inject(HttpClient);
+ private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'https://localhost:7275/api/Auth';
+private readonly apiConfig = inject(ApiConfigService);
+
+private readonly apiUrl = `${this.apiConfig.apiUrl}/Auth`;
 
   private readonly ACCESS_TOKEN_KEY = 'access_token';
   private readonly REFRESH_TOKEN_KEY = 'refresh_token';

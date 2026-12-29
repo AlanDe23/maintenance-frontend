@@ -51,7 +51,7 @@ export class ListadoPlantas implements OnInit {
         this.plantas = resultado;
         this.cargando = false;
 
-        console.log('Plantas recibidas:', this.plantas);
+
 
         this.cdr.detectChanges();
       },

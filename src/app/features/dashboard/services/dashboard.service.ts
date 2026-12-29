@@ -6,6 +6,7 @@ import { Observable } from 'rxjs';
 import { DashboardMantenimiento } from '../models/dashboard.model';
 import { Planta } from '../models/planta.model';
 import { PeriodoSemanal } from '../models/periodo-semanal.model';
+import { ApiConfigService } from '../../../core/services/api-config.service'
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +15,9 @@ export class DashboardService {
 
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'https://localhost:7275/api';
+ private readonly apiConfig = inject(ApiConfigService);
+  
+  private readonly apiUrl = `${this.apiConfig.apiUrl}`;
 
   // Obtener las plantas activas.
   obtenerPlantasActivas(): Observable<Planta[]> {

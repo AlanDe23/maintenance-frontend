@@ -7,6 +7,8 @@ import {
   CrearPeriodoSemanal
 } from '../models/periodo-semanal.model';
 
+import { ApiConfigService } from '../../../core/services/api-config.service'
+
 @Injectable({
   providedIn: 'root'
 })
@@ -14,7 +16,9 @@ export class PeriodoSemanalService {
 
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'https://localhost:7275/api/PeriodosSemanales';
+  private readonly apiConfig = inject(ApiConfigService);
+
+private readonly apiUrl = `${this.apiConfig.apiUrl}/PeriodosSemanales`;
 
   obtenerTodos(): Observable<PeriodoSemanal[]> {
     return this.http.get<PeriodoSemanal[]>(this.apiUrl);

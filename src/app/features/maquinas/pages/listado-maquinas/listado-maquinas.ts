@@ -59,9 +59,7 @@ export class ListadoMaquinas implements OnInit {
 
         this.cargando = false;
 
-        console.log('Máquinas recibidas:', this.maquinas);
-        console.log('Plantas recibidas:', this.plantas);
-
+       
         this.cdr.detectChanges();
       },
 

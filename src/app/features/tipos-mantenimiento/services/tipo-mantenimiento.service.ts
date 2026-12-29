@@ -1,7 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable , inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-
+import { ApiConfigService } from '../../../core/services/api-config.service'
 import {
   TipoMantenimiento,
   CrearTipoMantenimiento,
@@ -13,7 +13,13 @@ import {
 })
 export class TipoMantenimientoService {
 
-  private apiUrl = 'https://localhost:7275/api/TiposMantenimiento';
+
+
+     private readonly apiConfig = inject(ApiConfigService);
+
+    private readonly apiUrl = `${this.apiConfig.apiUrl}/TiposMantenimiento`;
+
+
 
   constructor(private http: HttpClient) {}
 
