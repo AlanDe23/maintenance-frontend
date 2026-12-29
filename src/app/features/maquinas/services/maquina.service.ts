@@ -2,6 +2,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { ApiConfigService } from '../../../core/services/api-config.service'
 
 import {
   Maquina,
@@ -16,7 +17,12 @@ export class MaquinaService {
 
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'https://localhost:7275/api/Maquinas';
+   private readonly apiConfig = inject(ApiConfigService);
+
+private readonly apiUrl = `${this.apiConfig.apiUrl}/Maquinas`;
+
+
+
 
   // Consultar todas las máquinas.
   obtenerTodas(): Observable<Maquina[]> {

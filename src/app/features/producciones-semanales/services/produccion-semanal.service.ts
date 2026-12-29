@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable , inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { ApiConfigService } from '../../../core/services/api-config.service'
 
 import {
   ProduccionSemanal,
@@ -13,7 +14,12 @@ import {
 })
 export class ProduccionSemanalService {
 
-  private apiUrl = 'https://localhost:7275/api/ProduccionesSemanales';
+
+    private readonly apiConfig = inject(ApiConfigService);
+
+    private readonly apiUrl = `${this.apiConfig.apiUrl}/ProduccionesSemanales`;    
+
+
 
   constructor(private http: HttpClient) {}
 

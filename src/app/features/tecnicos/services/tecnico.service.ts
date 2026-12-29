@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { ApiConfigService } from '../../../core/services/api-config.service'
 
 import {
   Tecnico,
@@ -14,8 +15,10 @@ import {
 export class TecnicoService {
 
   private readonly http = inject(HttpClient);
+ 
+        private readonly apiConfig = inject(ApiConfigService);
 
-  private readonly apiUrl = 'https://localhost:7275/api/Tecnicos';
+    private readonly apiUrl = `${this.apiConfig.apiUrl}/Tecnicos`;  
 
   obtenerTodas(): Observable<Tecnico[]> {
     return this.http.get<Tecnico[]>(this.apiUrl);

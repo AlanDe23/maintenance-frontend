@@ -1,20 +1,25 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { EstadoActividad } from '../models/actividad-mantenimiento.model';
+
 import {
+  EstadoActividad,
   ActividadMantenimiento,
   CrearActividadMantenimiento,
   ActualizarActividadMantenimiento
 } from '../models/actividad-mantenimiento.model';
+
+import { ApiConfigService } from '../../../core/services/api-config.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ActividadMantenimientoService {
 
-  private readonly apiUrl =
-    'https://localhost:7275/api/ActividadesMantenimiento';
+ private readonly apiConfig = inject(ApiConfigService);
+
+private readonly apiUrl = `${this.apiConfig.apiUrl}/ActividadesMantenimiento`;
+
 
   constructor(private http: HttpClient) {}
 

@@ -58,9 +58,6 @@ export class Dashboard implements OnInit {
 
         this.cargandoFiltros = false;
 
-        console.log('Plantas recibidas:', this.plantas);
-        console.log('Períodos recibidos:', this.periodos);
-
         this.cdr.detectChanges();
       },
 

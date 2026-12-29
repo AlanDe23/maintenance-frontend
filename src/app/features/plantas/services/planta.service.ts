@@ -1,7 +1,8 @@
 
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable } from 'rxjs'; 
+import { ApiConfigService } from '../../../core/services/api-config.service'
 
 import {
   Planta,
@@ -15,7 +16,10 @@ import {
 export class PlantaService {
 
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://localhost:7275/api/Plantas';
+
+    private readonly apiConfig = inject(ApiConfigService);
+
+    private readonly apiUrl = `${this.apiConfig.apiUrl}/Plantas`;
 
   // Obtener todas las plantas.
   obtenerTodas(): Observable<Planta[]> {
