@@ -1,0 +1,432 @@
+
+<div class="actividades-container">
+
+  <!-- Encabezado -->
+  <div class="actividades-header">
+    <div>
+      <h2>Actividades de mantenimiento</h2>
+      <p>Registro y seguimiento de los mantenimientos realizados en las máquinas.</p>
+    </div>
+
+    <button
+      class="btn btn-primary"
+      (click)="abrirFormulario()"
+      [disabled]="!idPlantaSeleccionada || !idPeriodoSeleccionado || !periodoAbierto">
+      <i class="bi bi-plus-circle me-2"></i>
+      Registrar actividad
+    </button>
+  </div>
+
+  <!-- Filtros -->
+  <div class="actividades-card mb-4">
+    <h5><i class="bi bi-funnel me-2"></i>Filtros de búsqueda</h5>
+
+    <div class="row g-3 mt-1">
+
+      <div class="col-md-6">
+        <label class="form-label">Planta</label>
+        <select
+          class="form-select"
+          [(ngModel)]="idPlantaSeleccionada"
+          (change)="cambiarFiltros()">
+          <option [ngValue]="null">Selecciona una planta</option>
+          <option
+            *ngFor="let planta of plantas"
+            [ngValue]="planta.idPlanta">
+            {{ planta.nombre }}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Período semanal</label>
+        <select
+          class="form-select"
+          [(ngModel)]="idPeriodoSeleccionado"
+          (change)="cambiarFiltros()">
+          <option [ngValue]="null">Selecciona un período</option>
+          <option
+            *ngFor="let periodo of periodos"
+            [ngValue]="periodo.idPeriodo">
+            {{ periodo.fechaInicio | date:'dd/MM/yyyy' }}
+            -
+            {{ periodo.fechaFin | date:'dd/MM/yyyy' }}
+            ({{ periodo.estado === 1 ? 'Abierto' : 'Cerrado' }})
+          </option>
+        </select>
+      </div>
+
+    </div>
+
+    <div
+      *ngIf="idPeriodoSeleccionado && !periodoAbierto"
+      class="alert alert-info mt-3 mb-0">
+      <i class="bi bi-info-circle me-2"></i>
+      Este período está cerrado. Puedes consultar las actividades, pero no registrar nuevas.
+    </div>
+  </div>
+
+  <!-- Resumen -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+      <div class="resumen-card">
+        <span>Total de actividades</span>
+        <h3>{{ actividades.length }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="resumen-card">
+        <span>Pendientes</span>
+       <h3>{{ totalPendientes }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="resumen-card">
+        <span>En proceso</span>
+        <h3>{{ totalEnProceso }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="resumen-card">
+        <span>Completadas</span>
+        <h3>{{ totalCompletadas }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tabla -->
+  <div class="actividades-card">
+
+    <div class="tabla-header">
+      <div>
+        <h5>Listado de actividades</h5>
+        <p>Consulta las actividades registradas para la planta y período seleccionados.</p>
+      </div>
+    </div>
+
+    <div *ngIf="cargando" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-2 mb-0">Cargando información...</p>
+    </div>
+
+    <div
+      *ngIf="!cargando && (!idPlantaSeleccionada || !idPeriodoSeleccionado)"
+      class="estado-vacio">
+      <i class="bi bi-funnel"></i>
+      <h6>Selecciona los filtros</h6>
+      <p>Selecciona una planta y un período para consultar las actividades.</p>
+    </div>
+
+    <div
+      *ngIf="!cargando && idPlantaSeleccionada && idPeriodoSeleccionado && actividades.length === 0"
+      class="estado-vacio">
+      <i class="bi bi-clipboard-x"></i>
+      <h6>No hay actividades registradas</h6>
+      <p>No se encontraron actividades para los filtros seleccionados.</p>
+    </div>
+
+    <div
+      class="table-responsive"
+      *ngIf="!cargando && actividades.length > 0">
+
+      <table class="table table-hover align-middle">
+
+        <thead>
+          <tr>
+            <th>Máquina</th>
+            <th>Tipo</th>
+            <th>Fecha</th>
+            <th>Técnico</th>
+            <th>Reparación (h)</th>
+            <th>Parada (h)</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let actividad of actividades">
+
+            <td>
+              <strong>{{ actividad.codigoMaquina }}</strong>
+              <small class="d-block text-muted">
+                {{ actividad.nombreMaquina }}
+              </small>
+            </td>
+
+            <td>{{ actividad.nombreTipoMantenimiento }}</td>
+
+            <td>{{ actividad.fechaActividad | date:'dd/MM/yyyy' }}</td>
+
+            <td>{{ actividad.nombreTecnico }}</td>
+
+            <td>{{ actividad.tiempoReparacionHoras | number:'1.2-2' }}</td>
+
+            <td>{{ actividad.tiempoParadaHoras | number:'1.2-2' }}</td>
+
+            <td>
+              <span
+                class="estado-badge"
+                [ngClass]="obtenerClaseEstado(actividad.estado)">
+                {{ obtenerNombreEstado(actividad.estado) }}
+              </span>
+            </td>
+
+            <td>
+              <div class="d-flex gap-2">
+
+                <button
+                  class="btn btn-sm btn-outline-primary"
+                  title="Editar actividad"
+                  (click)="editarActividad(actividad)"
+                  [disabled]="actividad.estado === EstadoActividad.Cancelada">
+                  <i class="bi bi-pencil-square"></i>
+                </button> 
+                <button
+                class="btn btn-sm btn-outline-warning"
+                title="Cambiar estado"
+                (click)="cambiarEstadoActividad(actividad)"
+                 [disabled]="
+                 actividad.estado === EstadoActividad.Cancelada ||
+                   actividad.estado === EstadoActividad.Completada
+                  ">
+              <i class="bi bi-arrow-repeat"></i>
+               </button>
+
+                <button
+                  class="btn btn-sm btn-outline-danger"
+                  title="Cancelar actividad"
+                  (click)="cancelarActividad(actividad)"
+                  [disabled]="actividad.estado === EstadoActividad.Cancelada">
+                  <i class="bi bi-x-circle"></i>
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+
+  </div>
+
+  <!-- Formulario -->
+  <div class="actividades-card formulario-card mt-4" *ngIf="mostrarFormulario">
+
+    <div class="tabla-header">
+      <div>
+        <h5>
+          {{ actividadEditandoId ? 'Editar actividad' : 'Registrar actividad' }}
+        </h5>
+        <p>Completa la información del mantenimiento.</p>
+      </div>
+
+      <button
+        class="btn btn-outline-secondary btn-sm"
+        (click)="cerrarFormulario()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <form (ngSubmit)="guardarActividad()" #actividadForm="ngForm">
+
+      <div class="row g-3">
+
+        <!-- Máquina -->
+        <div class="col-md-6" *ngIf="!actividadEditandoId">
+          <label class="form-label">Máquina *</label>
+
+          <select
+            class="form-select"
+            name="idProduccion"
+            [(ngModel)]="formulario.idProduccion"
+            required>
+
+            <option [ngValue]="0">Selecciona una máquina</option>
+
+            <option
+              *ngFor="let produccion of producciones"
+              [ngValue]="produccion.idProduccion">
+
+              {{ produccion.codigoMaquina }} - {{ produccion.nombreMaquina }}
+
+            </option>
+
+          </select>
+        </div>
+
+        <!-- Tipo de mantenimiento -->
+        <div class="col-md-6">
+          <label class="form-label">Tipo de mantenimiento *</label>
+
+          <select
+            class="form-select"
+            name="idTipoMantenimiento"
+            [(ngModel)]="formulario.idTipoMantenimiento"
+            required>
+
+            <option [ngValue]="0">Selecciona un tipo</option>
+
+            <option
+              *ngFor="let tipo of tiposMantenimiento"
+              [ngValue]="tipo.idTipoMantenimiento">
+              {{ tipo.nombre }}
+            </option>
+
+          </select>
+        </div>
+
+        <!-- Especialidad -->
+        <div class="col-md-6">
+          <label class="form-label">Especialidad *</label>
+
+          <select
+            class="form-select"
+            name="idEspecialidad"
+            [(ngModel)]="formulario.idEspecialidad"
+            required>
+
+            <option [ngValue]="0">Selecciona una especialidad</option>
+
+            <option
+              *ngFor="let especialidad of especialidades"
+              [ngValue]="especialidad.idEspecialidad">
+              {{ especialidad.nombre }}
+            </option>
+
+          </select>
+        </div>
+
+        <!-- Técnico -->
+        <div class="col-md-6">
+          <label class="form-label">Técnico *</label>
+
+          <select
+            class="form-select"
+            name="idTecnico"
+            [(ngModel)]="formulario.idTecnico"
+            required>
+
+            <option [ngValue]="0">Selecciona un técnico</option>
+
+            <option
+              *ngFor="let tecnico of tecnicos"
+              [ngValue]="tecnico.idTecnico">
+              {{ tecnico.nombre }}
+            </option>
+
+          </select>
+        </div>
+
+        <!-- Fecha -->
+        <div class="col-md-6">
+          <label class="form-label">Fecha de actividad *</label>
+
+          <input
+            type="datetime-local"
+            class="form-control"
+            name="fechaActividad"
+            [(ngModel)]="formulario.fechaActividad"
+            required>
+        </div>
+
+        <!-- Estado -->
+        
+
+        <!-- Descripción -->
+        <div class="col-md-12">
+          <label class="form-label">Descripción *</label>
+
+          <textarea
+            class="form-control"
+            rows="3"
+            name="descripcion"
+            [(ngModel)]="formulario.descripcion"
+            maxlength="500"
+            required
+            placeholder="Describe el mantenimiento realizado...">
+          </textarea>
+        </div>
+
+        <!-- Causa -->
+        <div class="col-md-12">
+          <label class="form-label">Causa</label>
+
+          <textarea
+            class="form-control"
+            rows="2"
+            name="causa"
+            [(ngModel)]="formulario.causa"
+            placeholder="Indica la causa del mantenimiento...">
+          </textarea>
+        </div>
+
+        <!-- Tiempo de reparación -->
+        <div class="col-md-6">
+          <label class="form-label">Tiempo de reparación (horas)</label>
+
+          <input
+            type="number"
+            class="form-control"
+            name="tiempoReparacionHoras"
+            [(ngModel)]="formulario.tiempoReparacionHoras"
+            min="0"
+            step="0.01"
+            required>
+        </div>
+
+        <!-- Tiempo de parada -->
+        <div class="col-md-6">
+          <label class="form-label">Tiempo de parada (horas)</label>
+
+          <input
+            type="number"
+            class="form-control"
+            name="tiempoParadaHoras"
+            [(ngModel)]="formulario.tiempoParadaHoras"
+            min="0"
+            step="0.01"
+            required>
+        </div>
+
+      </div>
+
+      <div class="formulario-acciones mt-4">
+
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="cerrarFormulario()"
+          [disabled]="guardando">
+          Cancelar
+        </button>
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="guardando || !actividadForm.valid">
+
+          <span
+            *ngIf="guardando"
+            class="spinner-border spinner-border-sm me-2">
+          </span>
+
+          {{ actividadEditandoId ? 'Guardar cambios' : 'Registrar actividad' }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
