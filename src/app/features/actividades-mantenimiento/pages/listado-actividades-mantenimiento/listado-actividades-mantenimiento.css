@@ -1,7 +1,15 @@
 
+/* ========================================
+   CONTENEDOR PRINCIPAL
+======================================== */
+
 .actividades-container {
   padding: 24px;
 }
+
+/* ========================================
+   ENCABEZADO
+======================================== */
 
 .actividades-header {
   display: flex;
@@ -22,6 +30,10 @@
   margin-bottom: 0;
 }
 
+/* ========================================
+   TARJETAS
+======================================== */
+
 .actividades-card {
   background: #ffffff;
   border: 1px solid #e5e9ef;
@@ -35,6 +47,10 @@
   font-weight: 700;
   margin-bottom: 8px;
 }
+
+/* ========================================
+   FORMULARIOS
+======================================== */
 
 .form-label {
   color: #344054;
@@ -54,6 +70,10 @@
   border-color: #4776a8;
   box-shadow: 0 0 0 0.2rem rgba(23, 54, 93, 0.12);
 }
+
+/* ========================================
+   TARJETAS DE RESUMEN
+======================================== */
 
 .resumen-card {
   background: #ffffff;
@@ -77,6 +97,10 @@
   margin: 10px 0 0;
 }
 
+/* ========================================
+   ENCABEZADO DE TABLA
+======================================== */
+
 .tabla-header {
   display: flex;
   justify-content: space-between;
@@ -94,6 +118,10 @@
   font-size: 14px;
   margin-bottom: 0;
 }
+
+/* ========================================
+   TABLA
+======================================== */
 
 .table {
   margin-bottom: 0;
@@ -118,6 +146,10 @@
 .table tbody tr:hover {
   background: #f8fafc;
 }
+
+/* ========================================
+   ESTADOS DE ACTIVIDADES
+======================================== */
 
 .estado-badge {
   display: inline-block;
@@ -148,6 +180,10 @@
   color: #842029;
 }
 
+/* ========================================
+   ESTADO VACÍO
+======================================== */
+
 .estado-vacio {
   text-align: center;
   padding: 45px 20px;
@@ -171,17 +207,93 @@
   margin-bottom: 0;
 }
 
-.formulario-card {
-  border-top: 4px solid #17365d;
+/* ========================================
+   MODAL DE ACTIVIDADES
+======================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1055;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  backdrop-filter: blur(2px);
 }
 
-.formulario-acciones {
+.modal-actividad {
+  width: 100%;
+  max-width: 850px;
+  max-height: calc(100vh - 40px);
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.20);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: aparecerModal 0.2s ease-out;
+}
+
+.modal-actividad-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e9ef;
+  flex-shrink: 0;
+}
+
+.modal-actividad-header h5 {
+  color: #17365d;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.modal-actividad-header p {
+  color: #6c757d;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.modal-actividad-body {
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.modal-actividad .formulario-acciones {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e9ef;
 }
 
+/* ========================================
+   ANIMACIÓN DEL MODAL
+======================================== */
+
+@keyframes aparecerModal {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
 @media (max-width: 768px) {
+
   .actividades-container {
     padding: 15px;
   }
@@ -208,6 +320,31 @@
   }
 
   .formulario-acciones button {
+    width: 100%;
+  }
+
+  .modal-overlay {
+    padding: 10px;
+    align-items: center;
+  }
+
+  .modal-actividad {
+    max-height: calc(100vh - 20px);
+  }
+
+  .modal-actividad-header {
+    padding: 16px;
+  }
+
+  .modal-actividad-body {
+    padding: 16px;
+  }
+
+  .modal-actividad .formulario-acciones {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actividad .formulario-acciones button {
     width: 100%;
   }
 }
