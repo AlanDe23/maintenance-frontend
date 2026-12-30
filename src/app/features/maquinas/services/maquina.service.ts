@@ -17,7 +17,7 @@ export class MaquinaService {
 
   private readonly http = inject(HttpClient);
 
-   private readonly apiConfig = inject(ApiConfigService);
+  private readonly apiConfig = inject(ApiConfigService);
 
 private readonly apiUrl = `${this.apiConfig.apiUrl}/Maquinas`;
 
